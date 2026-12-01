@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubsiFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/timetable.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar-app" id="topbar"></header>
+      <main class="content" id="content">
+        <section class="panel">
+          <h2>Export (CSV, opens in Excel)</h2>
+          <div class="quick-actions">
+            <button class="btn btn-secondary" type="button" data-export="teachers">Teachers</button>
+            <button class="btn btn-secondary" type="button" data-export="timetable">Timetable</button>
+            <button class="btn btn-secondary" type="button" data-export="absences">Absences</button>
+            <button class="btn btn-secondary" type="button" data-export="substitutions">Substitutions (date range below)</button>
+          </div>
+        </section>
+
+        <section class="panel panel-gap">
+          <h2>Import timetable from CSV</h2>
+          <p class="table-note">Columns: <strong>Day, Period, Class, Subject, TeacherID</strong>. Classes, subjects and teachers must already exist. Every row is checked, and a teacher or class can never be double-booked.</p>
+          <div class="quick-actions">
+            <button class="btn btn-secondary" type="button" id="templateBtn">Download template</button>
+            <input id="csvFile" type="file" accept=".csv,text/csv" aria-label="Timetable CSV file">
+            <button class="btn btn-primary" type="button" id="importBtn" disabled>Import rows</button>
+          </div>
+          <div id="importResult"></div>
+        </section>
+
+        <section class="panel panel-gap">
+          <h2>Substitution history and report</h2>
+          <div class="toolbar">
+            <label class="inline-label" for="fromDate">From</label><input id="fromDate" type="date">
+            <label class="inline-label" for="toDate">To</label><input id="toDate" type="date">
+            <button class="btn btn-primary" type="button" id="loadBtn">Show</button>
+          </div>
+          <div id="summaryBox"></div>
+          <div id="historyBox"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/reports.js"></script>
+</body>
+</html>

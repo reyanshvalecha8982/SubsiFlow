@@ -1,0 +1,7 @@
+{
+  "name": "subsiflow",
+  "private": true,
+  "type": "module",
+  "description": "SubsiFlow - School Substitution Manager (no build step needed; this file only runs the unit tests)",
+  "scripts": { "test": "node --test tests/suggest.test.mjs" }
+}

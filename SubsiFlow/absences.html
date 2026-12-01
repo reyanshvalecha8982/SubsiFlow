@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubsiFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/timetable.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar-app" id="topbar"></header>
+      <main class="content" id="content">
+        <section class="panel">
+          <h2 id="formTitle">Record an absence</h2>
+          <form id="absenceForm" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="aTeacher">Teacher</label><select id="aTeacher"></select></div>
+              <div class="field"><label for="aDate">Date</label><input id="aDate" type="date"></div>
+              <div class="field full">
+                <label>Absence type</label>
+                <div class="radio-row">
+                  <label><input type="radio" name="aType" value="full" checked> Full day</label>
+                  <label><input type="radio" name="aType" value="periods"> Specific periods</label>
+                </div>
+              </div>
+              <div class="field full" id="periodsField" hidden>
+                <label>Periods absent</label>
+                <div class="check-row" id="periodChecks"></div>
+              </div>
+              <div class="field full"><label for="aReason">Reason (optional)</label><input id="aReason" type="text" maxlength="200"></div>
+            </div>
+            <p id="formError" class="form-error" role="alert" hidden></p>
+            <div class="dialog-actions">
+              <button type="button" id="cancelEditBtn" class="btn btn-secondary" hidden>Cancel edit</button>
+              <button type="submit" id="saveBtn" class="btn btn-primary">Save absence</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="toolbar toolbar-gap">
+          <select id="viewSelect" aria-label="Show">
+            <option value="upcoming">Today and upcoming</option>
+            <option value="past">Previous</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+        <div id="listBox"></div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/absences.js"></script>
+</body>
+</html>

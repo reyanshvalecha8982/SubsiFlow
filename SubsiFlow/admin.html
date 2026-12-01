@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubsiFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/timetable.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar-app" id="topbar"></header>
+      <main class="content" id="content">
+        <p class="page-date" id="pageDate"></p>
+
+        <section class="stat-grid" aria-label="Today at a glance">
+          <div class="stat-card"><p class="stat-label">Teachers</p><p class="stat-value loading" id="statTeachers">...</p></div>
+          <div class="stat-card"><p class="stat-label">Classes</p><p class="stat-value loading" id="statClasses">...</p></div>
+          <div class="stat-card"><p class="stat-label">Absent today</p><p class="stat-value loading" id="statAbsent">...</p></div>
+          <div class="stat-card"><p class="stat-label">Substitutions today</p><p class="stat-value loading" id="statSubs">...</p></div>
+          <div class="stat-card"><p class="stat-label">Awaiting approval</p><p class="stat-value loading" id="statPending">...</p></div>
+        </section>
+
+        <section class="panel-grid">
+          <div class="panel">
+            <h2>Quick actions</h2>
+            <div class="quick-actions">
+              <a class="btn btn-primary" href="teachers.html">Manage teachers</a>
+              <a class="btn btn-secondary" href="timetable.html">Timetable</a>
+              <a class="btn btn-secondary" href="absences.html">Record absence</a>
+              <a class="btn btn-secondary" href="substitutions.html">Substitutions</a>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Recent activity</h2>
+            <ul class="item-list" id="activityList"><li class="empty-state">Loading...</li></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

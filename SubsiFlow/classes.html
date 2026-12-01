@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubsiFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/timetable.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar-app" id="topbar"></header>
+      <main class="content" id="content">
+        <div class="panel-grid">
+          <section class="panel">
+            <h2>Classes</h2>
+            <form id="classForm" class="inline-form">
+              <input id="classInput" type="text" maxlength="20" placeholder="e.g. 8A" aria-label="Class name">
+              <button class="btn btn-primary" type="submit">Add class</button>
+            </form>
+            <ul class="item-list" id="classList"><li class="empty-state">Loading...</li></ul>
+          </section>
+          <section class="panel">
+            <h2>Subjects</h2>
+            <form id="subjectForm" class="inline-form">
+              <input id="subjectInput" type="text" maxlength="40" placeholder="e.g. Mathematics" aria-label="Subject name">
+              <button class="btn btn-primary" type="submit">Add subject</button>
+            </form>
+            <ul class="item-list" id="subjectList"><li class="empty-state">Loading...</li></ul>
+          </section>
+        </div>
+        <p class="table-note">Names cannot be renamed. To change one, add the new name and delete the old one (a name that is still used cannot be deleted).</p>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/classes.js"></script>
+</body>
+</html>

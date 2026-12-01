@@ -1,0 +1,36 @@
+/* SubsiFlow - timetable.css : timetable grid and shared page widgets */
+.centered { margin: 0 auto; }
+.section-title { margin: 24px 0 10px; font-size: 1.05rem; }
+.panel-gap { margin-top: 16px; }
+.toolbar-gap { margin-top: 20px; }
+.inline-label { align-self: center; font-weight: 600; font-size: .9rem; }
+.summary-text { align-self: center; color: #5b6b8c; font-size: .9rem; }
+.view-toggle { display: inline-flex; gap: 6px; }
+.view-toggle .btn.active { background: var(--navy); color: #fff; }
+
+.inline-form { display: flex; gap: 8px; margin-bottom: 14px; }
+.inline-form input { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: .95rem; }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid var(--border); }
+.item-list li small { color: #5b6b8c; display: block; }
+
+.radio-row, .check-row { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.radio-row label, .check-row label { font-weight: 400; display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+textarea { padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; resize: vertical; }
+
+/* weekly grid */
+.tt-grid td, .tt-grid th { text-align: center; vertical-align: middle; min-width: 96px; }
+.tt-grid td.tt-period, .tt-grid th:first-child { min-width: 64px; font-weight: 600; background: #eef1f8; }
+.tt-cell { width: 100%; min-height: 48px; border: 1px dashed var(--border); border-radius: 8px; background: #fff; cursor: pointer; font: inherit; color: var(--navy); padding: 6px; }
+.tt-cell:hover { background: var(--grey-bg); }
+.tt-cell.filled { border-style: solid; background: #e8ecf5; }
+.tt-cell.free { color: #7c89a6; border-style: dotted; cursor: default; }
+.tt-cell.duty { background: #fff4d6; border-style: solid; border-color: #e6c36a; }
+.tt-cell small { display: block; color: #5b6b8c; }
+
+/* substitutions table */
+.sub-select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; max-width: 220px; font-size: .88rem; }
+.cell-stack { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.note-body { white-space: pre-wrap; margin: 4px 0 0; font-size: .9rem; }
+.stat-grid.compact { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.import-errors { margin: 10px 0 0; padding-left: 18px; color: var(--danger); font-size: .88rem; }

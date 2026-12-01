@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubsiFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/timetable.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar-app" id="topbar"></header>
+      <main class="content" id="content">
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search by name or ID" aria-label="Search students">
+          <select id="classFilter" aria-label="Filter by class"><option value="">All classes</option></select>
+          <button id="addBtn" type="button" class="btn btn-primary">Add student</button>
+        </div>
+        <div id="listBox"></div>
+        <p class="table-note" id="countNote"></p>
+
+        <dialog id="formDialog" class="form-dialog">
+          <form id="studentForm" novalidate>
+            <h2 id="dialogTitle">Add student</h2>
+            <div class="form-grid">
+              <div class="field"><label for="studentId">Student ID</label><input id="studentId" type="text" maxlength="20" autocomplete="off" placeholder="e.g. S1001"></div>
+              <div class="field"><label for="fullName">Full name</label><input id="fullName" type="text" maxlength="80" autocomplete="off"></div>
+              <div class="field"><label for="classSelect">Class</label><select id="classSelect"></select></div>
+              <div class="field" id="loginField"><label for="login">Username or email (login)</label><input id="login" type="text" maxlength="100" autocomplete="off"></div>
+              <div class="field full" id="passwordField"><label for="password">Initial password</label><input id="password" type="text" minlength="8" autocomplete="new-password"><small>At least 8 characters. Share it with the student securely.</small></div>
+            </div>
+            <p id="formError" class="form-error" role="alert" hidden></p>
+            <div class="dialog-actions">
+              <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+              <button type="submit" id="saveBtn" class="btn btn-primary">Save student</button>
+            </div>
+          </form>
+        </dialog>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/students.js"></script>
+</body>
+</html>

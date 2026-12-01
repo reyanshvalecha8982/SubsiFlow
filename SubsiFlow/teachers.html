@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubsiFlow - Teachers</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/timetable.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar-app" id="topbar"></header>
+      <main class="content" id="content">
+
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search by name, ID or subject" aria-label="Search teachers">
+          <select id="subjectFilter" aria-label="Filter by subject"><option value="">All subjects</option></select>
+          <button id="addTeacherBtn" type="button" class="btn btn-primary">Add teacher</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Teacher ID</th><th>Name</th><th>Login</th><th>Subjects</th><th>Classes</th><th>Phone</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="teacherRows">
+              <tr><td colspan="7" class="empty-state">Loading teachers...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note" id="teacherCount"></p>
+
+      </main>
+    </div>
+  </div>
+
+  <dialog id="teacherDialog" class="form-dialog">
+    <form id="teacherForm" novalidate>
+      <h2 id="dialogTitle">Add teacher</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="teacherId">Teacher ID</label>
+          <input id="teacherId" name="teacherId" type="text" maxlength="20" autocomplete="off" placeholder="e.g. T001">
+        </div>
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" maxlength="80" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="login">Username or email (login)</label>
+          <input id="login" name="login" type="text" maxlength="100" autocomplete="off">
+        </div>
+        <div class="field" id="passwordField">
+          <label for="password">Initial password</label>
+          <input id="password" name="password" type="text" minlength="8" autocomplete="new-password">
+          <small>At least 8 characters. Share it with the teacher securely.</small>
+        </div>
+        <div class="field full">
+          <label for="subjectsText">Subjects (one or more)</label>
+          <div class="chip-input" id="subjectsInput">
+            <span class="chips"></span>
+            <input id="subjectsText" type="text" list="subjectSuggestions" placeholder="Type a subject, press Enter">
+          </div>
+          <datalist id="subjectSuggestions"></datalist>
+          <datalist id="classSuggestions"></datalist>
+        </div>
+        <div class="field full">
+          <label for="classesText">Assigned classes (optional)</label>
+          <div class="chip-input" id="classesInput">
+            <span class="chips"></span>
+            <input id="classesText" type="text" list="classSuggestions" placeholder="e.g. 8A, then press Enter">
+          </div>
+        </div>
+        <div class="field full">
+          <label for="phone">Contact number (optional)</label>
+          <input id="phone" name="phone" type="tel" maxlength="20" autocomplete="off">
+        </div>
+      </div>
+      <p id="formError" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="saveBtn" class="btn btn-primary">Save teacher</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/teachers.js"></script>
+</body>
+</html>

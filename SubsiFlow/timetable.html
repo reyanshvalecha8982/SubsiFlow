@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubsiFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/timetable.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar-app" id="topbar"></header>
+      <main class="content" id="content">
+        <div class="toolbar">
+          <select id="fClass" aria-label="Class"><option value="">All classes</option></select>
+          <select id="fTeacher" aria-label="Teacher"><option value="">All teachers</option></select>
+          <select id="fSubject" aria-label="Subject"><option value="">All subjects</option></select>
+          <select id="fDay" aria-label="Day"><option value="">All days</option></select>
+          <span class="view-toggle">
+            <button type="button" class="btn btn-secondary btn-sm" id="listBtn">List</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="gridBtn">Weekly grid</button>
+          </span>
+          <button id="addBtn" type="button" class="btn btn-primary">Add entry</button>
+        </div>
+        <div id="ttView"></div>
+        <p class="table-note" id="countNote"></p>
+
+        <dialog id="formDialog" class="form-dialog">
+          <form id="entryForm" novalidate>
+            <h2 id="dialogTitle">Add timetable entry</h2>
+            <div class="form-grid">
+              <div class="field"><label for="eDay">Day</label><select id="eDay"></select></div>
+              <div class="field"><label for="ePeriod">Period</label><select id="ePeriod"></select></div>
+              <div class="field"><label for="eClass">Class</label><select id="eClass"></select></div>
+              <div class="field"><label for="eSubject">Subject</label><select id="eSubject"></select></div>
+              <div class="field full"><label for="eTeacher">Teacher</label><select id="eTeacher"></select></div>
+            </div>
+            <p id="formError" class="form-error" role="alert" hidden></p>
+            <div class="dialog-actions">
+              <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+              <button type="submit" id="saveBtn" class="btn btn-primary">Save entry</button>
+            </div>
+          </form>
+        </dialog>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/timetable.js"></script>
+</body>
+</html>
