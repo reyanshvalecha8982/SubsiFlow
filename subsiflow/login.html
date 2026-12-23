@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("subsiflow-theme");if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem("subsiflow-fx");if(f)document.documentElement.dataset.fx=f}catch(e){}</script>
+  <title>Sign in · SubsiFlow</title>
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="login-page">
+  <div class="login-wrap">
+    <div class="brand"><span class="brand-mark">S</span> SubsiFlow</div>
+    <div class="login-card">
+      <div class="orb" aria-hidden="true"></div>
+      <h1>Sign in</h1>
+      <p class="subtitle">Teacher absences and substitutions, in one place.</p>
+      <div class="alert alert-error" id="loginError" role="alert" hidden></div>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="identifier">Username or email</label><input type="text" id="identifier" name="identifier" autocomplete="username" autofocus></div>
+        <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password"></div>
+        <div class="field-row"><label class="check"><input type="checkbox" name="remember" id="remember"> Remember me</label></div>
+        <button class="btn btn-block" id="loginButton" type="submit">Sign in</button>
+      </form>
+    </div>
+    <p class="login-footer">Having trouble? Contact your school administrator.</p>
+  </div>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

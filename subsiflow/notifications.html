@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("subsiflow-theme");if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem("subsiflow-fx");if(f)document.documentElement.dataset.fx=f}catch(e){}</script>
+  <title>Notifications · SubsiFlow</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="backdrop"></div>
+
+    <div class="main">
+      <header class="topbar-app">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">&#9776;</button>
+          <h1 id="pageTitle">Notifications</h1>
+        </div>
+        <div class="topbar-user">
+          <span id="userName"></span>
+          <button class="btn btn-secondary btn-sm" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <div class="card-head"><h2>Send an announcement</h2></div>
+          <div class="alert alert-error" id="formError" role="alert" hidden></div>
+          <form id="noteForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="audience">Send to</label>
+              <select id="audience">
+                <option value="all">Everyone</option>
+                <option value="teachers">All teachers</option>
+                <option value="students">All students</option>
+                <option value="class">One class (students)</option>
+                <option value="teacher">One teacher</option>
+              </select>
+            </div>
+            <div class="field" id="targetField" hidden><label for="target">Choose</label><select id="target"></select></div>
+            <div class="field full"><label for="title">Title</label><input type="text" id="title" maxlength="80" autocomplete="off"></div>
+            <div class="field full"><label for="message">Message</label><textarea id="message" maxlength="500"></textarea></div>
+            <div class="full"><button class="btn" type="submit" id="sendBtn">Send announcement</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>All notifications</h2></div>
+          <div id="listBox"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/notifications.js"></script>
+</body>
+</html>

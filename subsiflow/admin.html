@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("subsiflow-theme");if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem("subsiflow-fx");if(f)document.documentElement.dataset.fx=f}catch(e){}</script>
+  <title>Dashboard · SubsiFlow</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="backdrop"></div>
+
+    <div class="main">
+      <header class="topbar-app">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">&#9776;</button>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-user">
+          <span id="userName"></span>
+          <button class="btn btn-secondary btn-sm" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head"><p id="pageDate"></p></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Teachers</div><div class="stat-value loading" id="statTeachers"></div></div>
+          <div class="stat-card"><div class="stat-label">Classes</div><div class="stat-value loading" id="statClasses"></div></div>
+          <div class="stat-card warn"><div class="stat-label">Absent today</div><div class="stat-value loading" id="statAbsent"></div></div>
+          <div class="stat-card"><div class="stat-label">Substitutions today</div><div class="stat-value loading" id="statSubs"></div></div>
+          <div class="stat-card bad"><div class="stat-label">Waiting for approval</div><div class="stat-value loading" id="statPending"></div></div>
+
+          <div class="live-panel">
+            <div class="live-orb" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="live-info">
+              <div class="live-tag"><span class="live-dot"></span>LIVE</div>
+              <div class="live-clock" id="liveClock" role="timer" aria-label="Current time">--:--:--</div>
+              <div class="live-sub" id="liveSub"></div>
+            </div>
+            <div class="live-bars" aria-hidden="true"><i style="--i:0; --d:0.80s"></i><i style="--i:1; --d:1.43s"></i><i style="--i:2; --d:1.25s"></i><i style="--i:3; --d:1.07s"></i><i style="--i:4; --d:0.89s"></i><i style="--i:5; --d:1.52s"></i><i style="--i:6; --d:1.34s"></i><i style="--i:7; --d:1.16s"></i><i style="--i:8; --d:0.98s"></i><i style="--i:9; --d:0.80s"></i><i style="--i:10; --d:1.43s"></i><i style="--i:11; --d:1.25s"></i><i style="--i:12; --d:1.07s"></i><i style="--i:13; --d:0.89s"></i><i style="--i:14; --d:1.52s"></i><i style="--i:15; --d:1.34s"></i><i style="--i:16; --d:1.16s"></i><i style="--i:17; --d:0.98s"></i><i style="--i:18; --d:0.80s"></i><i style="--i:19; --d:1.43s"></i><i style="--i:20; --d:1.25s"></i><i style="--i:21; --d:1.07s"></i><i style="--i:22; --d:0.89s"></i><i style="--i:23; --d:1.52s"></i><i style="--i:24; --d:1.34s"></i><i style="--i:25; --d:1.16s"></i><i style="--i:26; --d:0.98s"></i><i style="--i:27; --d:0.80s"></i></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Recent activity</h2><a class="btn btn-secondary btn-sm" href="substitutions.html">Open substitutions</a></div>
+          <ul class="activity" id="activityList"></ul>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

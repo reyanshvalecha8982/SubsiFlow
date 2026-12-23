@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("subsiflow-theme");if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem("subsiflow-fx");if(f)document.documentElement.dataset.fx=f}catch(e){}</script>
+  <title>Absences · SubsiFlow</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="backdrop"></div>
+
+    <div class="main">
+      <header class="topbar-app">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">&#9776;</button>
+          <h1 id="pageTitle">Absences</h1>
+        </div>
+        <div class="topbar-user">
+          <span id="userName"></span>
+          <button class="btn btn-secondary btn-sm" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <div class="card-head"><h2 id="formTitle">Record an absence</h2></div>
+          <div class="alert alert-error" id="formError" role="alert" hidden></div>
+          <form id="absenceForm" class="form-grid" novalidate>
+            <div class="field"><label for="aTeacher">Teacher</label><select id="aTeacher"></select></div>
+            <div class="field"><label for="aDate">Date</label><input type="date" id="aDate"></div>
+            <div class="field full">
+              <label>Absent for</label>
+              <div class="radio-row">
+                <label><input type="radio" name="aType" value="full" checked> Full day</label>
+                <label><input type="radio" name="aType" value="periods"> Selected periods</label>
+              </div>
+            </div>
+            <div class="field full" id="periodsField" hidden><label>Periods</label><div class="checks" id="periodChecks"></div></div>
+            <div class="field full"><label for="aReason">Reason (optional)</label><input type="text" id="aReason" maxlength="120"></div>
+            <div class="full dialog-actions" style="justify-content:flex-start">
+              <button class="btn" type="submit" id="saveBtn">Save absence</button>
+              <button class="btn btn-secondary" type="button" id="cancelEditBtn" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Absences</h2>
+            <select id="viewSelect" style="width:auto" aria-label="Which absences to show">
+              <option value="upcoming">Today and upcoming</option><option value="past">Past</option><option value="all">All</option>
+            </select>
+          </div>
+          <div id="listBox"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/absences.js"></script>
+</body>
+</html>

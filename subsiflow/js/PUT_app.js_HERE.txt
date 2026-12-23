@@ -1,0 +1,3 @@
+You can delete this file. This version of SubsiFlow does not need an app.js:
+every page loads its own script (see the <script> tag at the bottom of each .html file),
+and the shared code lives in common.js, utils.js, auth.js and data.js.

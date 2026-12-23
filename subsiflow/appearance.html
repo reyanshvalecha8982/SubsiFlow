@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("subsiflow-theme");if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem("subsiflow-fx");if(f)document.documentElement.dataset.fx=f}catch(e){}</script>
+  <title>Appearance · SubsiFlow</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="backdrop"></div>
+
+    <div class="main">
+      <header class="topbar-app">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">&#9776;</button>
+          <h1 id="pageTitle">Appearance</h1>
+        </div>
+        <div class="topbar-user">
+          <span id="userName"></span>
+          <button class="btn btn-secondary btn-sm" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <div class="card-head"><h2>Themes</h2><button class="btn btn-secondary btn-sm" id="randomBtn" type="button">Surprise me</button></div>
+          <div class="preset-grid" id="presetGrid"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><h2>Colours</h2></div>
+            <div class="color-grid" id="colorGrid"></div>
+            <p class="stat-note" style="margin-top:12px">Glows tint the background, accents colour buttons, highlights and particles. The base colours are the page colour in dark and light mode.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Background picture</h2></div>
+            <div class="wall-grid" id="wallGrid"></div>
+            <div class="upload-row">
+              <label class="btn btn-secondary btn-sm" for="imgFile">Upload your own</label>
+              <input type="file" id="imgFile" accept="image/*" hidden>
+              <img id="imgPreview" alt="Your background picture" hidden>
+              <button class="btn btn-secondary btn-sm" id="imgClear" type="button" hidden>Remove picture</button>
+            </div>
+            <div class="range-row"><label for="dim">Dim</label><input type="range" id="dim" min="0" max="90"><output id="dimOut"></output></div>
+            <div class="range-row"><label for="blur">Blur</label><input type="range" id="blur" min="0" max="24"><output id="blurOut"></output></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Effects</h2><span class="stat-note">Switch background layers on or off</span></div>
+          <div class="switch-grid" id="layerGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Intensity and glass</h2></div>
+          <div class="range-row"><label for="intensity">Effects strength</label><input type="range" id="intensity" min="0" max="100"><output id="intensityOut"></output></div>
+          <div class="range-row"><label for="cardOp">Card opacity</label><input type="range" id="cardOp" min="30" max="100"><output id="cardOpOut"></output></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Reset</h2></div>
+          <p class="stat-note">These settings are saved in this browser only, so each person (and each device) can choose their own look.</p>
+          <button class="btn btn-danger" id="resetBtn" type="button">Reset to default</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/appearance.js"></script>
+</body>
+</html>

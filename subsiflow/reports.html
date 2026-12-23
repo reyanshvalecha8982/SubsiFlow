@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("subsiflow-theme");if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem("subsiflow-fx");if(f)document.documentElement.dataset.fx=f}catch(e){}</script>
+  <title>Import / Export · SubsiFlow</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="backdrop"></div>
+
+    <div class="main">
+      <header class="topbar-app">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">&#9776;</button>
+          <h1 id="pageTitle">Import / Export</h1>
+        </div>
+        <div class="topbar-user">
+          <span id="userName"></span>
+          <button class="btn btn-secondary btn-sm" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <div class="card-head"><h2>Substitution history</h2></div>
+          <div class="toolbar">
+            <div class="field" style="margin:0"><label for="fromDate">From</label><input type="date" id="fromDate"></div>
+            <div class="field" style="margin:0"><label for="toDate">To</label><input type="date" id="toDate"></div>
+            <button class="btn" id="loadBtn" type="button">Show</button>
+            <button class="btn btn-secondary" type="button" data-export="substitutions">Download CSV</button>
+          </div>
+          <div id="summaryBox"></div>
+          <div id="historyBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Export data</h2></div>
+          <p class="table-note">Downloads open in Excel. Substitutions use the date range above.</p>
+          <div class="row-actions">
+            <button class="btn btn-secondary" type="button" data-export="teachers">Teachers</button>
+            <button class="btn btn-secondary" type="button" data-export="timetable">Timetable</button>
+            <button class="btn btn-secondary" type="button" data-export="absences">Absences</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Import timetable</h2><button class="btn btn-secondary btn-sm" id="templateBtn" type="button">Download template</button></div>
+          <p class="table-note">Columns: Day, Period, Class, Subject, TeacherID. Classes, subjects and teachers must already exist. Rows are checked first, then saved with the same no-double-booking checks as the Timetable page. A slot that already has a class is skipped and reported.</p>
+          <div class="field"><label for="csvFile">CSV file</label><input type="file" id="csvFile" accept=".csv,text/csv"></div>
+          <div id="importResult"></div>
+          <button class="btn" id="importBtn" type="button" disabled>Import valid rows</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/reports.js"></script>
+</body>
+</html>

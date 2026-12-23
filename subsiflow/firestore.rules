@@ -1,0 +1,93 @@
+rules_version = '2';
+
+// SubsiFlow - Firestore Security Rules (final)
+// Admin: full access.  Teacher: own timetable, own approved duties, own notices.
+// Student: approved substitutions of their own class + notices for them. Everything else is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- helpers ----
+    function signedIn() {
+      return request.auth != null;
+    }
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function hasProfile() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function isActive() {
+      return hasProfile() && profile().active == true;
+    }
+    function isRole(role) {
+      return isActive() && profile().role == role;
+    }
+    function isAdmin()   { return isRole('admin'); }
+    function isTeacher() { return isRole('teacher'); }
+    function isStudent() { return isRole('student'); }
+
+    // ---- users: everyone reads only their own profile; only admins write ----
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if isAdmin() && request.resource.data.role in ['admin', 'teacher', 'student'];
+      allow delete: if isAdmin();
+    }
+
+    // ---- settings: any active user reads, only admins change ----
+    match /settings/{docId} {
+      allow read: if isActive();
+      allow write: if isAdmin();
+    }
+
+    // ---- teachers: admin manages; a teacher can read only their own record ----
+    match /teachers/{teacherId} {
+      allow read: if isAdmin();
+      allow get: if isTeacher() && resource.data.uid == request.auth.uid;
+      allow create: if isAdmin() && request.resource.data.teacherId == teacherId;
+      allow update: if isAdmin() && request.resource.data.teacherId == resource.data.teacherId;
+      allow delete: if isAdmin();
+    }
+
+    // ---- timetable: admin manages; a teacher reads only their own entries ----
+    match /timetable/{entryId} {
+      allow read: if isAdmin();
+      allow read: if isTeacher() && resource.data.teacherId == profile().teacherId;
+      allow write: if isAdmin();
+    }
+
+    // ---- substitutions: admin manages; others see only APPROVED ones that concern them ----
+    match /substitutions/{subId} {
+      allow read: if isAdmin();
+      allow read: if isTeacher() && resource.data.status == 'approved'
+                     && resource.data.substituteTeacherId == profile().teacherId;
+      allow read: if isStudent() && resource.data.status == 'approved'
+                     && resource.data.classId == profile().classId;
+      allow write: if isAdmin();
+    }
+
+    // ---- notifications: admin manages; others read what is addressed to them ----
+    match /notifications/{noteId} {
+      allow read: if isAdmin();
+      allow read: if isTeacher() && resource.data.audience in ['all', 'teachers'];
+      allow read: if isTeacher() && resource.data.audience == 'teacher'
+                     && resource.data.recipientId == profile().teacherId;
+      allow read: if isStudent() && resource.data.audience in ['all', 'students'];
+      allow read: if isStudent() && resource.data.audience == 'class'
+                     && resource.data.classId == profile().classId;
+      allow write: if isAdmin();
+    }
+
+    // ---- admin-only collections (including the double-booking lock documents) ----
+    match /{col}/{docId} {
+      allow read, write: if col in ['classes', 'subjects', 'students', 'absences',
+                                    'teacherSlots', 'subLocks']
+                            && isAdmin();
+    }
+
+    // ---- everything else is denied ----
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,153 @@
+/* SubsiFlow - login.css
+   Load BEFORE responsive.css:
+   <link rel="stylesheet" href="login.css">
+   <link rel="stylesheet" href="responsive.css">
+   Markup: <body class="login-page"> > .login-wrap > .brand + .login-card */
+
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap");
+
+/* ---------- Tokens ---------- */
+:root {
+  --navy-900: #1b2a4a;
+  --navy-800: #24365c;
+  --navy-700: #31466f;
+  --teal-600: #0f7f8a;
+  --teal-700: #0b6670;
+  --teal-100: #d9f0f2;
+  --red-600: #b93a3a;
+  --red-100: #f8dede;
+  --green-600: #2a8a55;
+  --green-100: #d8f0e2;
+
+  --surface: #ffffff;
+  --text: #17223a;
+  --text-muted: #5d6b85;
+  --line: #dde3ec;
+
+  --radius-s: 6px;
+  --radius-l: 16px;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+h1 { margin: 0 0 .25em; font-size: 1.6rem; line-height: 1.25; color: var(--navy-900); }
+p { margin: 0 0 1em; }
+a { color: var(--teal-700); }
+
+:focus-visible {
+  outline: 3px solid var(--teal-600);
+  outline-offset: 2px;
+}
+
+/* ---------- Page ---------- */
+body.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 55%, var(--navy-700) 100%);
+}
+.login-wrap { width: 100%; max-width: 420px; }
+
+/* ---------- Brand ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 1.1rem;
+  color: #fff;
+  background: var(--teal-600);
+  border-radius: 10px;
+}
+
+/* ---------- Card ---------- */
+.login-card {
+  padding: 36px 32px;
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  box-shadow: 0 20px 50px rgba(8, 16, 36, .35);
+}
+.login-card .subtitle { margin-bottom: 24px; color: var(--text-muted); }
+.login-links { margin-top: 18px; text-align: center; font-size: .88rem; }
+.login-footer { margin-top: 18px; text-align: center; font-size: .82rem; color: rgba(255, 255, 255, .7); }
+
+/* ---------- Form ---------- */
+label { display: block; margin-bottom: 6px; font-size: .88rem; font-weight: 600; color: var(--navy-900); }
+input[type="text"], input[type="email"], input[type="password"], select {
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #c6cfdd;
+  border-radius: var(--radius-s);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--teal-600);
+  box-shadow: 0 0 0 3px rgba(15, 127, 138, .18);
+}
+input.is-invalid { border-color: var(--red-600); }
+
+.field { margin-bottom: 16px; }
+.field-hint { margin-top: 4px; font-size: .8rem; color: var(--text-muted); }
+.field-error { margin-top: 4px; font-size: .82rem; color: var(--red-600); }
+
+.field-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; font-size: .88rem; }
+.check { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 500; }
+.check input { width: 16px; height: 16px; accent-color: var(--teal-600); }
+
+/* ---------- Button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--teal-600);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.btn:hover { background: var(--teal-700); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-block { width: 100%; }
+
+/* ---------- Alerts ---------- */
+.alert { padding: 10px 14px; margin-bottom: 16px; font-size: .9rem; border-radius: var(--radius-s); border-left: 4px solid; }
+.alert-error { color: #7d2222; background: var(--red-100); border-color: var(--red-600); }
+.alert-success { color: #1d5d39; background: var(--green-100); border-color: var(--green-600); }
+.alert-info { color: var(--navy-800); background: var(--teal-100); border-color: var(--teal-600); }
+
+/* ---------- Public top bar (used by responsive.css at 480px) ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+[hidden] { display: none !important; }

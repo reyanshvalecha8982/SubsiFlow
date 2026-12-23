@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("subsiflow-theme");if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem("subsiflow-fx");if(f)document.documentElement.dataset.fx=f}catch(e){}</script>
+  <title>Teachers · SubsiFlow</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="backdrop"></div>
+
+    <div class="main">
+      <header class="topbar-app">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">&#9776;</button>
+          <h1 id="pageTitle">Teachers</h1>
+        </div>
+        <div class="topbar-user">
+          <span id="userName"></span>
+          <button class="btn btn-secondary btn-sm" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <p>Teacher records and their login accounts.</p>
+          <button class="btn" id="addTeacherBtn" type="button">Add teacher</button>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="Search name, ID, email or subject" aria-label="Search teachers">
+            <select id="subjectFilter" aria-label="Filter by subject"></select>
+            <span class="stat-note" id="teacherCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Name</th><th>Login</th><th>Subjects</th><th>Classes</th><th>Phone</th><th>Actions</th></tr></thead>
+              <tbody id="teacherRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <dialog id="teacherDialog">
+          <form id="teacherForm" novalidate>
+            <h2 id="dialogTitle">Add teacher</h2>
+            <div class="alert alert-error" id="formError" role="alert" hidden></div>
+            <div class="form-grid">
+              <div class="field"><label for="teacherId">Teacher ID</label><input type="text" id="teacherId" name="teacherId" maxlength="20" autocomplete="off"></div>
+              <div class="field"><label for="fullName">Full name</label><input type="text" id="fullName" name="fullName"></div>
+              <div class="field"><label for="login">Username or email (for login)</label><input type="text" id="login" name="login" autocomplete="off"></div>
+              <div class="field" id="passwordField"><label for="password">Password (8+ characters)</label><input type="password" id="password" name="password" autocomplete="new-password"></div>
+              <div class="field full"><label for="subjectsText">Subjects</label>
+                <div class="chip-input" id="subjectsInput"><div class="chips"></div><input type="text" id="subjectsText" list="subjectSuggestions" placeholder="Type a subject, press Enter"></div></div>
+              <div class="field full"><label for="classesText">Classes (optional)</label>
+                <div class="chip-input" id="classesInput"><div class="chips"></div><input type="text" id="classesText" list="classSuggestions" placeholder="Type a class, press Enter"></div></div>
+              <div class="field"><label for="phone">Contact number (optional)</label><input type="text" id="phone" name="phone"></div>
+            </div>
+            <div class="dialog-actions">
+              <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+              <button type="submit" class="btn" id="saveBtn">Save teacher</button>
+            </div>
+          </form>
+        </dialog>
+        <datalist id="subjectSuggestions"></datalist>
+        <datalist id="classSuggestions"></datalist>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/teachers.js"></script>
+</body>
+</html>
